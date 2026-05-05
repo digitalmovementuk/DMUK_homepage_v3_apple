@@ -17,29 +17,29 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" data-surface="dark" className="surface-dark relative pt-20 sm:pt-24 md:pt-28 pb-20 sm:pb-24 md:pb-28">
+    <section id="contact" data-surface="light" className="surface-light relative pt-28 sm:pt-32 md:pt-36 pb-28 sm:pb-32 md:pb-36">
       <div className="container-v3 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-12 lg:gap-16 xl:gap-20 items-start">
         {/* Left — editorial copy + contact tiles */}
-        <div>
+        <div className="text-center lg:text-left">
           <Reveal>
-            <p className="eyebrow text-white/55">Talk to us</p>
+            <p className="eyebrow text-ink-muted">Talk to us</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2
-              className="mt-5 max-w-[14ch] balance text-white"
+              className="mt-5 max-w-[14ch] mx-auto lg:mx-0 balance text-ink"
               style={{
-                fontSize: "clamp(40px, 6vw, 84px)",
-                lineHeight: "1.0",
+                fontSize: "clamp(34px, 6vw, 84px)",
+                lineHeight: "1.04",
                 letterSpacing: "-0.034em",
                 fontWeight: 700,
               }}
             >
               Tell us where
-              <span className="text-white/55"> it hurts.</span>
+              <span className="text-ink/55"> it hurts.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.12}>
-            <p className="mt-7 max-w-[460px] text-[17px] sm:text-[18px] text-white/70 leading-relaxed">
+            <p className="mt-6 max-w-[460px] mx-auto lg:mx-0 text-[15.5px] sm:text-[17px] text-ink-soft leading-relaxed">
               A founder reads every enquiry. We reply within 24 h on weekdays
               with a one-page audit and a 30-min screen-share call — no padded
               sales deck.
@@ -74,7 +74,7 @@ export function Contact() {
         </div>
 
         {/* Right — form */}
-        <div className="rounded-[28px] sm:rounded-[36px] border border-white/10 bg-white/[0.04] backdrop-blur-md p-6 sm:p-8 md:p-10">
+        <div className="rounded-[28px] sm:rounded-[36px] border border-ink/10 bg-white p-6 sm:p-8 md:p-10 shadow-card">
           <AnimatePresence mode="wait">
             {!submitted ? (
               <motion.form
@@ -87,8 +87,8 @@ export function Contact() {
                 className="space-y-5"
               >
                 <div className="flex items-center justify-between">
-                  <p className="eyebrow text-white/55">Free proposal</p>
-                  <p className="text-[12px] text-white/50">Reply within 24 h</p>
+                  <p className="eyebrow text-ink-muted">Free proposal</p>
+                  <p className="text-[12px] text-ink-muted">Reply within 24 h</p>
                 </div>
 
                 <Field label="Your name" name="name" required>
@@ -150,7 +150,7 @@ export function Contact() {
                   Send My Free Proposal <ArrowRight size={15} />
                 </button>
 
-                <p className="text-[11px] text-white/45 leading-relaxed">
+                <p className="text-[11px] text-ink-muted leading-relaxed">
                   No pressure, no jargon. By submitting you agree to be contacted about your enquiry.
                 </p>
               </motion.form>
@@ -163,37 +163,37 @@ export function Contact() {
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="text-center py-4"
               >
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white text-ink">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-ink text-white">
                   <Check size={26} strokeWidth={3} />
                 </div>
-                <h3 className="mt-5 text-[24px] font-extrabold text-white">
+                <h3 className="mt-5 text-[24px] font-extrabold text-ink">
                   We've got your details.
                 </h3>
-                <p className="mt-2 text-white/70 leading-relaxed">
+                <p className="mt-2 text-ink-soft leading-relaxed">
                   A founder — not a sales rep — will reply personally within 24 h on weekdays.
                 </p>
 
-                <div className="mt-7 rounded-card border border-white/10 bg-white/[0.04] p-5 text-left space-y-3">
+                <div className="mt-7 rounded-2xl border border-ink/10 bg-surface-2 p-5 text-left space-y-3">
                   <div className="flex items-start gap-3">
-                    <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-white">
+                    <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink/8 text-ink">
                       <Clock size={15} strokeWidth={2.4} />
                     </span>
-                    <div className="text-[13px] text-white/75 leading-relaxed">
-                      <p className="font-bold text-white">Reply within 24 h</p>
+                    <div className="text-[13px] text-ink-soft leading-relaxed">
+                      <p className="font-bold text-ink">Reply within 24 h</p>
                       <p>Weekdays. We screen-share the audit on a 30-min call.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-white">
+                    <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink/8 text-ink">
                       <Phone size={14} strokeWidth={2.4} />
                     </span>
-                    <div className="text-[13px] text-white/75 leading-relaxed">
-                      <p className="font-bold text-white">Save our number</p>
+                    <div className="text-[13px] text-ink-soft leading-relaxed">
+                      <p className="font-bold text-ink">Save our number</p>
                       <p>
                         Call-backs come from{" "}
                         <a
                           href={business.phoneHref}
-                          className="text-white underline underline-offset-2 hover:opacity-80"
+                          className="text-ink underline underline-offset-2 hover:opacity-80"
                         >
                           {business.phone}
                         </a>
@@ -207,7 +207,7 @@ export function Contact() {
                   href={business.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-ghost-on-dark mt-6 inline-flex"
+                  className="btn btn-ghost mt-6 inline-flex"
                 >
                   <MessageCircle size={14} /> Or WhatsApp us now
                 </a>
@@ -221,7 +221,7 @@ export function Contact() {
 }
 
 const inputCls =
-  "w-full rounded-2xl border border-white/15 bg-white/[0.03] px-4 py-3 text-[15px] text-white placeholder:text-white/40 outline-none transition focus:border-white/55 focus:bg-white/[0.06] focus:ring-2 focus:ring-white/15";
+  "w-full rounded-2xl border border-ink/15 bg-white px-4 py-3 text-[15px] text-ink placeholder:text-ink-faint outline-none transition focus:border-ink/55 focus:bg-white focus:ring-2 focus:ring-ink/10";
 
 const selectCls = `${inputCls} appearance-none pr-10`;
 
@@ -238,9 +238,9 @@ function Field({
 }) {
   return (
     <label htmlFor={name} className="block">
-      <span className="block text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white/55 mb-1.5">
+      <span className="block text-[11.5px] font-semibold uppercase tracking-[0.16em] text-ink-muted mb-1.5">
         {label}
-        {required && <span className="text-white/30 ml-1">*</span>}
+        {required && <span className="text-ink-faint ml-1">*</span>}
       </span>
       {children}
     </label>
@@ -264,28 +264,28 @@ function ContactTile({
   external?: boolean;
   tone?: "whatsapp";
 }) {
-  const ring = tone === "whatsapp" ? "hover:border-dm-whatsapp/55" : "hover:border-white/30";
+  const ring = tone === "whatsapp" ? "hover:border-dm-whatsapp/55" : "hover:border-ink/30";
   return (
     <li>
       <a
         href={href}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
-        className={`group flex items-center gap-4 rounded-card border border-white/10 bg-white/[0.04] backdrop-blur-md p-4 sm:p-5 transition hover:bg-white/[0.07] hover:-translate-y-0.5 ${ring}`}
+        className={`group flex flex-col items-center text-center gap-3 sm:flex-row sm:text-left sm:gap-4 rounded-2xl border border-ink/10 bg-white p-5 sm:p-5 transition hover:bg-surface-2 hover:-translate-y-0.5 shadow-card ${ring}`}
       >
         <span
-          className={`grid h-12 w-12 place-items-center rounded-full ${
-            tone === "whatsapp" ? "bg-dm-whatsapp/15 text-dm-whatsapp" : "bg-white/10 text-white"
+          className={`grid h-12 w-12 shrink-0 place-items-center rounded-full ${
+            tone === "whatsapp" ? "bg-dm-whatsapp/15 text-dm-whatsapp" : "bg-ink/8 text-ink"
           }`}
         >
           {icon}
         </span>
-        <div className="flex-1 min-w-0">
-          <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-white/50">
+        <div className="sm:flex-1 sm:min-w-0">
+          <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-ink-muted">
             {label}
           </p>
-          <p className="text-[16px] sm:text-[17px] font-bold text-white mt-0.5 truncate">{value}</p>
-          <p className="text-[11.5px] text-white/45 mt-0.5">{caption}</p>
+          <p className="text-[16px] sm:text-[17px] font-bold text-ink mt-0.5 sm:truncate">{value}</p>
+          <p className="text-[11.5px] text-ink-muted mt-0.5">{caption}</p>
         </div>
       </a>
     </li>

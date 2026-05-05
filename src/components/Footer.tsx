@@ -30,17 +30,20 @@ function FBIcon({ size = 16 }: { size?: number }) {
 
 export function Footer() {
   return (
-    <footer data-surface="dark" className="surface-deep pt-16 sm:pt-20 md:pt-24 pb-10">
+    <footer
+      data-surface="light"
+      className="bg-surface-2 text-ink pt-16 sm:pt-20 md:pt-24 pb-10"
+    >
       <div className="container-v3">
         {/* Top row: brand + headline ribbon */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 pb-12 sm:pb-16 border-b border-white/8">
+        <div className="flex flex-col items-center lg:items-end lg:flex-row lg:justify-between text-center lg:text-left gap-8 pb-12 sm:pb-16 border-b border-ink/10">
           <div className="max-w-[460px]">
             <img
-              src={`${import.meta.env.BASE_URL}brand/logo-color-negative.svg`}
+              src={`${import.meta.env.BASE_URL}brand/logo-color-positive.svg`}
               alt="Digital Movement UK"
-              className="h-8 w-auto"
+              className="h-8 w-auto mx-auto lg:mx-0"
             />
-            <p className="mt-5 text-[14px] sm:text-[15px] text-white/60 leading-relaxed">
+            <p className="mt-5 text-[14px] sm:text-[15px] text-ink-soft leading-relaxed">
               {business.name}. The best-value UK digital marketing agency.
               Real leads. Real growth. Plain English — no jargon.
             </p>
@@ -48,14 +51,14 @@ export function Footer() {
 
           <a
             href="#contact"
-            className="self-start lg:self-end inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-white/85 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-ink hover:text-ink-soft transition-colors"
           >
             Start a project <ArrowUpRight size={14} />
           </a>
         </div>
 
         {/* Sitemap grid */}
-        <div className="grid gap-10 sm:gap-12 sm:grid-cols-2 lg:grid-cols-4 pt-12 sm:pt-14">
+        <div className="grid gap-10 sm:gap-12 sm:grid-cols-2 lg:grid-cols-4 pt-12 sm:pt-14 text-center sm:text-left">
           <Column heading="Services">
             <ul className="space-y-2.5">
               {services.map((s) => (
@@ -81,16 +84,16 @@ export function Footer() {
           </Column>
 
           <Column heading="Contact">
-            <ul className="space-y-3">
+            <ul className="space-y-3 flex flex-col items-center sm:items-start">
               <li>
                 <a href={business.phoneHref} className={`${linkCls} inline-flex items-center gap-2`}>
-                  <Phone size={13} strokeWidth={2.2} className="text-white/40" />
+                  <Phone size={13} strokeWidth={2.2} className="text-ink-faint" />
                   {business.phone}
                 </a>
               </li>
               <li>
                 <a href={business.emailHref} className={`${linkCls} inline-flex items-center gap-2 break-all`}>
-                  <Mail size={13} strokeWidth={2.2} className="text-white/40" />
+                  <Mail size={13} strokeWidth={2.2} className="text-ink-faint" />
                   {business.email}
                 </a>
               </li>
@@ -108,8 +111,8 @@ export function Footer() {
           </Column>
 
           <Column heading="Office">
-            <address className="not-italic text-[13.5px] text-white/65 leading-relaxed flex gap-2">
-              <MapPin size={13} strokeWidth={2.2} className="mt-1 flex-shrink-0 text-white/40" />
+            <address className="not-italic text-[13.5px] text-ink-soft leading-relaxed flex justify-center sm:justify-start gap-2">
+              <MapPin size={13} strokeWidth={2.2} className="mt-1 flex-shrink-0 text-ink-faint" />
               <span>
                 {business.address.line1}
                 <br />
@@ -119,7 +122,7 @@ export function Footer() {
               </span>
             </address>
 
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-6 flex items-center justify-center sm:justify-start gap-3">
               {business.socials.map((s) => (
                 <a
                   key={s.label}
@@ -127,7 +130,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-white/70 hover:text-white hover:border-white/45 transition"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-ink/15 text-ink-soft hover:text-ink hover:border-ink/45 transition"
                 >
                   {s.label === "Instagram" ? <IGIcon size={15} /> : <FBIcon size={15} />}
                 </a>
@@ -137,15 +140,15 @@ export function Footer() {
         </div>
 
         {/* Legal strip */}
-        <div className="mt-14 sm:mt-16 pt-6 border-t border-white/8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[12px] text-white/50">
+        <div className="mt-14 sm:mt-16 pt-6 border-t border-ink/10 flex flex-col items-center sm:flex-row sm:items-center sm:justify-between gap-4 text-[12px] text-ink-muted text-center sm:text-left">
           <p>
             © {new Date().getFullYear()} {business.name}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <a href="#" className="hover:text-white">Privacy</a>
-            <a href="#" className="hover:text-white">Cookies</a>
-            <a href="#" className="hover:text-white">Terms</a>
-            <span className="text-white/30">·</span>
+            <a href="#" className="hover:text-ink">Privacy</a>
+            <a href="#" className="hover:text-ink">Cookies</a>
+            <a href="#" className="hover:text-ink">Terms</a>
+            <span className="text-ink-faint">·</span>
             <span>United Kingdom</span>
           </div>
         </div>
@@ -154,12 +157,12 @@ export function Footer() {
   );
 }
 
-const linkCls = "text-[13.5px] text-white/65 hover:text-white transition-colors";
+const linkCls = "text-[13.5px] text-ink-soft hover:text-ink transition-colors";
 
 function Column({ heading, children }: { heading: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="text-[10.5px] font-bold uppercase tracking-[0.20em] text-white/40 mb-4">
+      <p className="text-[10.5px] font-bold uppercase tracking-[0.20em] text-ink-muted mb-4">
         {heading}
       </p>
       {children}

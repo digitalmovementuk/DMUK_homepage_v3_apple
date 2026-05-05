@@ -1,15 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Pause, Play, ArrowRight, Check } from "lucide-react";
 import { services } from "../content";
 import { Reveal } from "../lib/Reveal";
-
-const VIDEO_FOR_KEY: Record<string, string> = {
-  seo: "seo-logo.mp4",
-  "google-ads": "google-ads-logo.mp4",
-  social: "socials-logo.mp4",
-  websites: "website-logo.mp4",
-};
 
 const AUTOPLAY_MS = 8000;
 
@@ -91,20 +82,20 @@ export function ServicesCarousel() {
     <section
       id="services"
       data-surface="light"
-      className="surface-light relative pt-20 sm:pt-24 md:pt-28 pb-14 sm:pb-16 md:pb-20"
+      className="surface-light relative flex flex-col pt-28 sm:pt-32 md:pt-32 pb-16 sm:pb-12 md:h-[100svh] md:min-h-[760px]"
     >
-      <div className="container-v3">
-        <div className="grid lg:grid-cols-[1.2fr_1fr] gap-8 lg:gap-12 items-end">
+      <div className="container-v3 shrink-0">
+        <div className="grid lg:grid-cols-[1.2fr_1fr] gap-4 lg:gap-10 items-end text-center lg:text-left">
           <div>
             <Reveal>
               <p className="eyebrow text-ink-muted">What we do</p>
             </Reveal>
             <Reveal delay={0.05}>
               <h2
-                className="mt-5 max-w-[18ch] balance text-ink"
+                className="mt-3 max-w-[18ch] mx-auto lg:mx-0 balance text-ink"
                 style={{
-                  fontSize: "clamp(40px, 6vw, 84px)",
-                  lineHeight: "1.0",
+                  fontSize: "clamp(28px, 3.6vw, 52px)",
+                  lineHeight: "1.02",
                   letterSpacing: "-0.034em",
                   fontWeight: 700,
                 }}
@@ -115,7 +106,7 @@ export function ServicesCarousel() {
             </Reveal>
           </div>
           <Reveal delay={0.12}>
-            <p className="text-[16px] sm:text-[17px] text-ink-soft leading-relaxed max-w-[480px] lg:justify-self-end">
+            <p className="text-[14px] sm:text-[15px] text-ink-soft leading-relaxed max-w-[440px] mx-auto lg:mx-0 lg:justify-self-end">
               SEO earns the visit. Ads buy the visit. Social warms them up. The
               site closes them. We run the whole engine, end-to-end.
             </p>
@@ -127,8 +118,16 @@ export function ServicesCarousel() {
         ref={trackRef}
         onMouseEnter={() => setHovering(true)}
         onMouseLeave={() => setHovering(false)}
-        className="snap-x mt-10 sm:mt-12 md:mt-14 flex overflow-x-auto"
-        style={{ scrollSnapType: "x mandatory" }}
+        className="snap-x mt-5 sm:mt-6 flex overflow-x-auto flex-1 min-h-0 gap-3 sm:gap-4"
+        style={{
+          scrollSnapType: "x mandatory",
+          // Match container-v3's content edge on both sides so the first
+          // slide's left edge lines up with the H2 above (and the last
+          // slide's right edge mirrors). Without this, scroll-snap "center"
+          // clamps the first slide flush to the viewport-left at scrollLeft=0.
+          paddingLeft: "max(var(--gutter), calc((100vw - var(--container-max)) / 2 + var(--gutter)))",
+          paddingRight: "max(var(--gutter), calc((100vw - var(--container-max)) / 2 + var(--gutter)))",
+        }}
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") {
@@ -152,45 +151,21 @@ export function ServicesCarousel() {
         ))}
       </div>
 
-      {/* Apple-style controls */}
-      <div className="container-v3 mt-8 sm:mt-10 flex items-center justify-center gap-3">
-        <div className="flex items-center gap-1.5 rounded-full border border-ink/10 bg-white/70 backdrop-blur-md px-3 py-2 shadow-card">
-          <button
-            type="button"
-            aria-label="Previous service"
-            onClick={prev}
-            className="grid h-6 w-6 place-items-center rounded-full text-ink/60 hover:text-ink transition"
-          >
-            <ChevronLeft size={14} />
-          </button>
+      {/* Apple-style controls — dots only */}
+      <div className="container-v3 mt-5 sm:mt-7 shrink-0 flex items-center justify-center">
+        <div className="flex items-center gap-2 sm:gap-3 rounded-full bg-ink/[0.10] backdrop-blur-md px-4 py-3 sm:px-6 sm:py-4">
           {services.map((s, i) => (
             <button
               key={s.key}
               type="button"
               onClick={() => goTo(i)}
               aria-label={`Go to ${s.title}`}
-              className={`h-1.5 rounded-full transition-all ${
-                activeIdx === i ? "w-6 bg-ink" : "w-1.5 bg-ink/25 hover:bg-ink/45"
+              className={`h-2.5 sm:h-3 rounded-full transition-all ${
+                activeIdx === i ? "w-9 sm:w-12 bg-ink/85" : "w-2.5 sm:w-3 bg-ink/35 hover:bg-ink/55"
               }`}
             />
           ))}
-          <button
-            type="button"
-            aria-label="Next service"
-            onClick={next}
-            className="grid h-6 w-6 place-items-center rounded-full text-ink/60 hover:text-ink transition"
-          >
-            <ChevronRight size={14} />
-          </button>
         </div>
-        <button
-          type="button"
-          aria-label={paused ? "Resume autoplay" : "Pause autoplay"}
-          onClick={() => setPaused((p) => !p)}
-          className="grid h-9 w-9 place-items-center rounded-full border border-ink/10 bg-white/70 backdrop-blur-md text-ink/75 hover:text-ink hover:bg-white transition shadow-card"
-        >
-          {paused ? <Play size={12} fill="currentColor" /> : <Pause size={11} fill="currentColor" />}
-        </button>
       </div>
     </section>
   );
@@ -205,81 +180,64 @@ const ServiceSlide = ({
   service: (typeof services)[number];
   index: number;
 }) => {
-  const videoFile = VIDEO_FOR_KEY[service.key];
   return (
     <article
       ref={ref}
-      className="snap-card flex-shrink-0 w-screen px-[max(20px,4vw)]"
-      style={{ scrollSnapAlign: "center", scrollSnapStop: "always" }}
+      className="snap-card flex-shrink-0"
+      style={{
+        scrollSnapAlign: "center",
+        scrollSnapStop: "always",
+        // Slide width = container-v3 content width so the active (centered)
+        // slide's left edge lines up with the section H2 above. The remaining
+        // viewport space on either side becomes the peek area for the previous
+        // and next slides — true carousel behaviour.
+        width: "calc(min(100vw, var(--container-max)) - 2 * var(--gutter))",
+      }}
       aria-roledescription="slide"
       aria-label={`${index + 1} of ${services.length}: ${service.title}`}
     >
-      <div className="relative h-[78svh] min-h-[560px] w-full rounded-[28px] sm:rounded-[36px] overflow-hidden bg-white shadow-card">
-        <div className="grid h-full md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-          {/* Left — copy */}
-          <div className="flex flex-col justify-between p-7 sm:p-10 md:p-12 lg:p-16 order-2 md:order-1">
-            <div>
-              <p className="eyebrow text-ink-muted">{service.title}</p>
-              <h3
-                className="mt-5 max-w-[14ch] balance text-ink"
-                style={{
-                  fontSize: "clamp(32px, 4.4vw, 60px)",
-                  lineHeight: "1.02",
-                  letterSpacing: "-0.034em",
-                  fontWeight: 600,
-                }}
-              >
-                {service.promise}
-              </h3>
-              <p className="mt-5 sm:mt-6 max-w-[460px] text-[15.5px] sm:text-[17px] text-ink-soft leading-relaxed">
-                {service.detail}
-              </p>
-            </div>
+      <div className="relative h-full min-h-[460px] w-full rounded-[24px] sm:rounded-[32px] overflow-hidden bg-ink shadow-card">
+        {/* Full-bleed brand video covers the whole card */}
+        <ServiceVideo file={service.video} />
+        {/* Bottom darken — keeps the two-line overlay legible without
+            heavy-handed full-card tinting */}
+        <div
+          aria-hidden
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(15,8,32,0) 35%, rgba(15,8,32,0.55) 80%, rgba(15,8,32,0.78) 100%)",
+          }}
+        />
 
-            <div className="mt-8">
-              <ul className="space-y-2.5">
-                {service.bullets.map((b) => (
-                  <li key={b} className="flex items-center gap-3 text-[14.5px] sm:text-[15.5px] text-ink-soft">
-                    <span className="grid h-5 w-5 place-items-center rounded-full bg-ink text-white flex-shrink-0">
-                      <Check size={11} strokeWidth={3} />
-                    </span>
-                    {b}
-                  </li>
-                ))}
-              </ul>
+        {/* Counter chip — top-right */}
+        <span className="absolute top-5 right-5 rounded-full bg-white/15 backdrop-blur-md text-white text-[10.5px] font-bold uppercase tracking-[0.18em] px-3 py-1.5 border border-white/15">
+          {String(index + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
+        </span>
 
-              <a
-                href="#contact"
-                className="mt-7 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0071E3] hover:text-[#0077ED] transition"
-              >
-                Learn more <ArrowRight size={14} />
-              </a>
-            </div>
-          </div>
-
-          {/* Right — visual */}
-          <div className="relative bg-surface-2 order-1 md:order-2 overflow-hidden min-h-[260px] md:min-h-0">
-            {videoFile ? (
-              <CardVideo file={videoFile} />
-            ) : (
-              <div className="absolute inset-0 grid place-items-center">
-                <span className="text-[120px] font-bold text-ink/10 uppercase">
-                  {service.title[0]}
-                </span>
-              </div>
-            )}
-            {/* Apple-style top-right counter chip */}
-            <span className="absolute top-5 right-5 rounded-full bg-white/90 backdrop-blur-md text-ink text-[10.5px] font-bold uppercase tracking-[0.18em] px-3 py-1.5 border border-ink/8">
-              {String(index + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
-            </span>
-          </div>
+        {/* Two-line overlay — eyebrow + headline, bottom-left */}
+        <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 md:p-10 lg:p-12">
+          <p className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.18em] text-white/85">
+            {service.title}
+          </p>
+          <h3
+            className="mt-2 max-w-[16ch] balance text-white"
+            style={{
+              fontSize: "clamp(28px, 3.4vw, 48px)",
+              lineHeight: "1.04",
+              letterSpacing: "-0.034em",
+              fontWeight: 600,
+            }}
+          >
+            {service.promise}
+          </h3>
         </div>
       </div>
     </article>
   );
 };
 
-function CardVideo({ file }: { file: string }) {
+function ServiceVideo({ file }: { file: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
@@ -299,11 +257,10 @@ function CardVideo({ file }: { file: string }) {
       { threshold: 0.1 },
     );
     io.observe(v);
-    tryPlay();
     return () => io.disconnect();
   }, [file]);
   return (
-    <motion.video
+    <video
       ref={ref}
       autoPlay
       loop
@@ -312,13 +269,11 @@ function CardVideo({ file }: { file: string }) {
       preload="metadata"
       // @ts-expect-error fetchpriority is missing from React types
       fetchpriority="low"
-      className="absolute inset-0 h-full w-full object-cover"
-      src={`${import.meta.env.BASE_URL}video/${file}`}
+      // object-cover fills both axes; the extra scale crops the brand padding
+      // around the centred logo so the animation reads boldly to the edges.
+      className="absolute inset-0 h-full w-full object-cover scale-[1.18] origin-center"
+      src={`${import.meta.env.BASE_URL}${file}`}
       aria-hidden
-      initial={{ scale: 1.04 }}
-      whileInView={{ scale: 1.0 }}
-      transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-      viewport={{ amount: 0.4, once: false }}
       {...({ "webkit-playsinline": "true", "x5-playsinline": "true" } as Record<string, string>)}
     />
   );

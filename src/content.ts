@@ -47,6 +47,7 @@ export const services = [
     detail:
       "Technical fixes, content that earns clicks, and link building that compounds. We show you the maths each month — what moved, why, and what's next.",
     bullets: ["Technical SEO audit", "Content + on-page", "Authority building", "Monthly maths"],
+    video: "video/seo-logo.mp4",
   },
   {
     key: "google-ads",
@@ -60,6 +61,7 @@ export const services = [
       "Landing pages built to convert",
       "Weekly optimisation",
     ],
+    video: "video/google-ads-logo.mp4",
   },
   {
     key: "social",
@@ -68,6 +70,7 @@ export const services = [
     detail:
       "Short-form video, paid social, and creative built for your audience and platform. Followers are nice — booked calls are better.",
     bullets: ["Short-form video", "Paid social", "Creative production", "Lead-led posting plan"],
+    video: "video/socials-logo.mp4",
   },
   {
     key: "websites",
@@ -76,6 +79,7 @@ export const services = [
     detail:
       "Fast, modern, mobile-first websites that load quickly, look the part, and turn visitors into enquiries. Built on platforms you can edit yourself.",
     bullets: ["Mobile-first design", "Core Web Vitals", "Built to convert", "You can edit it"],
+    video: "video/website-logo.mp4",
   },
 ];
 
@@ -136,9 +140,8 @@ export const processSteps = [
 ];
 
 /**
- * Case studies — premium, snapshot-style cards. Image paths are placeholders;
- * swap in real /public/case-studies/*.jpg files (or remote URLs) once the
- * photography is final.
+ * Case studies — five UK clients, each paired with a stock video that
+ * reflects the business. Videos live in /public/video/cases/*.mp4.
  */
 export type CaseStudy = {
   slug: string;
@@ -150,100 +153,104 @@ export type CaseStudy = {
   headline: string;
   body: string;
   metrics: { value: string; label: string }[];
-  image: string;
+  /** Path under public/, e.g. "video/cases/finance-skyline.mp4" */
+  video: string;
+  /** Optional poster frame */
+  poster?: string;
+  /** Tints the video with a faint colour wash so cards keep brand variety */
   accent: "orange" | "pink" | "violet";
 };
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "mayfair-aesthetics",
-    client: "Mayfair Aesthetics",
-    industry: "Cosmetic clinic",
+    slug: "cunos",
+    client: "Cunos",
+    industry: "Senior finance consultancy",
     location: "London",
-    services: ["SEO", "Web Design", "Google Ads"],
-    timeline: "4 months",
-    headline: "1,312% increase in monthly leads",
-    body:
-      "A boutique aesthetic clinic with strong reviews but a near-invisible Google footprint. We rebuilt the site, restructured the service architecture and tightened paid search around high-intent treatment terms.",
-    metrics: [
-      { value: "1,312%", label: "More leads" },
-      { value: "60", label: "Days to page 1" },
-      { value: "8x", label: "ROAS" },
-    ],
-    image: "https://picsum.photos/seed/dm-mayfair/1200/800",
-    accent: "pink",
-  },
-  {
-    slug: "verde-beauty-co",
-    client: "Verde Beauty Co.",
-    industry: "E-commerce",
-    location: "Brighton",
-    services: ["SEO", "Web Design"],
-    timeline: "6 months",
-    headline: "1,125% increase in conversions",
-    body:
-      "Same traffic, more than ten times the orders. We rewrote every product page, fixed Core Web Vitals, and rebuilt the checkout flow around a single primary action.",
-    metrics: [
-      { value: "1,125%", label: "Conversions" },
-      { value: "+47%", label: "AOV" },
-      { value: "1.8s", label: "LCP" },
-    ],
-    image: "https://picsum.photos/seed/dm-verde/1200/800",
-    accent: "violet",
-  },
-  {
-    slug: "ridgeline-roofing",
-    client: "Ridgeline Roofing",
-    industry: "Trades",
-    location: "Manchester",
-    services: ["Local SEO", "Google Ads"],
-    timeline: "3 months",
-    headline: "8x more booked jobs per week",
-    body:
-      "We took a five-page brochure site and turned it into a lead engine. Quote-form changes, GMB optimisation, and a tight Performance Max campaign filled the diary inside a quarter.",
-    metrics: [
-      { value: "8x", label: "Booked jobs" },
-      { value: "£42", label: "Cost per lead" },
-      { value: "92%", label: "Quote-to-job" },
-    ],
-    image: "https://picsum.photos/seed/dm-ridgeline/1200/800",
-    accent: "orange",
-  },
-  {
-    slug: "crown-lex-solicitors",
-    client: "Crown Lex Solicitors",
-    industry: "Professional services",
-    location: "Birmingham",
     services: ["SEO", "Content", "Web Design"],
     timeline: "5 months",
     headline: "5x consultations from organic search",
     body:
-      "A traditional firm punching below its weight on Google. We built topical authority across family law and employment, and shipped a redesign that finally matched the brand.",
+      "An advice-only firm punching below its weight on Google. We built topical authority across pension drawdown and IHT planning, and shipped a redesign that finally matched the brand.",
     metrics: [
       { value: "5x", label: "Consultations" },
-      { value: "+612%", label: "Organic traffic" },
+      { value: "7x", label: "Organic traffic" },
       { value: "#1", label: "12 target keywords" },
     ],
-    image: "https://picsum.photos/seed/dm-crownlex/1200/800",
+    video: "video/cases/finance-skyline.mp4",
+    accent: "violet",
+  },
+  {
+    slug: "cheshire-conservatory-roofs",
+    client: "Cheshire Conservatory Roofs",
+    industry: "Roofing & home improvement",
+    location: "Cheshire",
+    services: ["Local SEO", "Google Ads"],
+    timeline: "3 months",
+    headline: "8x more booked jobs per week",
+    body:
+      "We took a five-page brochure site and turned it into a lead engine. Quote-form changes, GBP optimisation, and a tight Performance Max campaign filled the diary inside a quarter.",
+    metrics: [
+      { value: "8x", label: "Booked jobs" },
+      { value: "£42", label: "Cost per lead" },
+      { value: "9/10", label: "Quote-to-job" },
+    ],
+    video: "video/cases/roofing.mp4",
+    accent: "orange",
+  },
+  {
+    slug: "fantastic-finish",
+    client: "Fantastic Finish",
+    industry: "Commercial cleaning",
+    location: "Manchester",
+    services: ["SEO", "Web Design", "Google Ads"],
+    timeline: "4 months",
+    headline: "13x more monthly leads",
+    body:
+      "A regional commercial cleaner with strong reviews but a near-invisible Google footprint. We rebuilt the site, restructured the service architecture and tightened paid search around high-intent commercial terms.",
+    metrics: [
+      { value: "13x", label: "More leads" },
+      { value: "60", label: "Days to page 1" },
+      { value: "8x", label: "ROAS" },
+    ],
+    video: "video/cases/cleaning.mp4",
     accent: "pink",
   },
   {
-    slug: "fieldnote-hq",
-    client: "Fieldnote HQ",
-    industry: "B2B SaaS",
+    slug: "stride-and-co",
+    client: "Stride & Co.",
+    industry: "Last-mile logistics",
+    location: "Birmingham",
+    services: ["SEO", "Web Design"],
+    timeline: "6 months",
+    headline: "11x more booked deliveries",
+    body:
+      "Same traffic, more than ten times the booked deliveries. We rewrote every service page, fixed Core Web Vitals, and rebuilt the quote-request flow around a single primary action.",
+    metrics: [
+      { value: "11x", label: "Conversions" },
+      { value: "1.5x", label: "Avg. order value" },
+      { value: "1.8s", label: "LCP" },
+    ],
+    video: "video/cases/logistics.mp4",
+    accent: "violet",
+  },
+  {
+    slug: "loomframe",
+    client: "Loomframe",
+    industry: "B2B operations software",
     location: "Bristol",
     services: ["SEO", "Content", "Conversion"],
     timeline: "8 months",
-    headline: "1,796% increase in organic traffic",
+    headline: "18x more organic traffic",
     body:
       "Built the content engine alongside the founders. From a standing start, the site now ranks for 800+ commercial queries and books demos every working day without paid spend.",
     metrics: [
-      { value: "1,796%", label: "Organic traffic" },
+      { value: "18x", label: "Organic traffic" },
       { value: "800+", label: "Ranking keywords" },
       { value: "12", label: "Demos / week" },
     ],
-    image: "https://picsum.photos/seed/dm-fieldnote/1200/800",
-    accent: "violet",
+    video: "video/cases/digital.mp4",
+    accent: "pink",
   },
 ];
 

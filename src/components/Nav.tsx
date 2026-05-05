@@ -14,6 +14,7 @@ type Surface = "dark" | "light";
 export function Nav() {
   const [surface, setSurface] = useState<Surface>("dark");
   const [scrolled, setScrolled] = useState(false);
+  const [compact, setCompact] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -32,6 +33,14 @@ export function Nav() {
         }
       }
       setSurface(active);
+
+      // Compact mode kicks in once the user has scrolled through ~50% of
+      // the hero — the nav shrinks ~50% to give content more room earlier.
+      const hero = document.getElementById("top");
+      if (hero) {
+        const r = hero.getBoundingClientRect();
+        setCompact(r.bottom < hero.offsetHeight * 0.5);
+      }
     };
 
     onScroll();
@@ -51,11 +60,16 @@ export function Nav() {
   const linkCls = onDark
     ? "text-white/85 hover:text-white"
     : "text-ink-soft hover:text-ink";
-  const ctaCls =
-    "inline-flex items-center gap-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[12px] font-medium px-4 py-2 transition-colors";
+  const ctaSize = compact ? "text-[13px] px-4 py-2" : "text-[16px] px-6 py-3";
+  const ctaCls = `inline-flex items-center gap-2 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium transition-all duration-300 ${ctaSize}`;
   const hamburgerCls = onDark
     ? "border-white/30 bg-white/10 text-white"
     : "border-ink/15 bg-white/70 text-ink";
+
+  const barHeightCls = compact ? "h-[48px] md:h-[56px]" : "h-[88px] md:h-[104px]";
+  const logoHeightCls = compact ? "h-6 sm:h-7" : "h-11 sm:h-14";
+  const linkSizeCls = compact ? "text-[13px]" : "text-[17px]";
+  const linkGapCls = compact ? "gap-6 lg:gap-8" : "gap-9 lg:gap-12";
 
   return (
     <>
@@ -68,24 +82,24 @@ export function Nav() {
             : "bg-transparent"
         }`}
       >
-        <div className="container-v3 flex h-[64px] md:h-[72px] items-center justify-between">
+        <div className={`container-v3 flex items-center justify-between transition-all duration-300 ${barHeightCls}`}>
           <a href="#top" className="flex items-center gap-3" aria-label="Digital Movement home">
             <img
               src={`${import.meta.env.BASE_URL}brand/${
                 onDark ? "logo-color-negative" : "logo-color-positive"
               }.svg`}
               alt="Digital Movement UK"
-              className="h-7 sm:h-8 w-auto"
+              className={`w-auto transition-all duration-300 ${logoHeightCls}`}
               draggable={false}
             />
           </a>
 
-          <nav className="hidden md:flex items-center gap-7 lg:gap-9">
+          <nav className={`hidden md:flex items-center transition-all duration-300 ${linkGapCls}`}>
             {navLinks.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className={`text-[13px] font-semibold tracking-tight transition-colors ${linkCls}`}
+                className={`font-semibold tracking-tight transition-all duration-300 ${linkSizeCls} ${linkCls}`}
               >
                 {l.label}
               </a>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Pause, Play } from "lucide-react";
+import { GoogleRatingCard } from "./GoogleRatingBadge";
 
 /**
  * Hero — Apple Watch Series 11 blueprint.
@@ -46,7 +47,7 @@ export function Hero() {
       id="top"
       ref={sectionRef}
       data-surface="dark"
-      className="surface-dark relative isolate overflow-hidden h-[100svh] min-h-[640px]"
+      className="surface-dark relative isolate overflow-hidden w-screen min-h-[100svh] h-[100dvh]"
     >
       {/* Full-bleed background video */}
       <motion.div
@@ -98,16 +99,28 @@ export function Hero() {
         {paused ? <Play size={14} fill="white" /> : <Pause size={13} fill="white" />}
       </button>
 
-      {/* Bottom-left: chip + headline */}
+      {/* Bottom block — center-stacked on mobile; chip+headline left + CTA
+          right on md+. */}
       <div className="absolute inset-x-0 bottom-0 z-10">
-        <div className="container-v3 pb-8 sm:pb-10 md:pb-14 lg:pb-16">
-          <div className="flex items-end justify-between gap-6 flex-wrap">
-            <div className="max-w-[920px]">
+        <div className="container-v3 pb-10 sm:pb-12 md:pb-14 lg:pb-16">
+          <div className="flex flex-col items-center text-center gap-6 md:flex-row md:items-end md:justify-between md:text-left md:gap-8">
+            <div className="max-w-[920px] md:max-w-[920px]">
+              {/* Mobile-only Google rating badge (inline). Desktop renders
+                  the sticky variant globally from App.tsx. */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.15 }}
+                className="md:hidden inline-flex mb-4"
+              >
+                <GoogleRatingCard />
+              </motion.div>
+
               <motion.p
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.25 }}
-                className="flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold tracking-[0.04em] text-white/85"
+                className="inline-flex items-center justify-center md:justify-start gap-2 text-white/85"
               >
                 <img
                   src={`${import.meta.env.BASE_URL}brand/logo-color-negative.svg`}
@@ -124,10 +137,10 @@ export function Hero() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-3 sm:mt-4 max-w-[14ch] balance text-white"
+                className="mt-3 sm:mt-4 max-w-[16ch] mx-auto md:mx-0 balance text-white"
                 style={{
-                  fontSize: "clamp(40px, 6.4vw, 92px)",
-                  lineHeight: "1.02",
+                  fontSize: "clamp(36px, 6.4vw, 92px)",
+                  lineHeight: "1.04",
                   letterSpacing: "-0.035em",
                   fontWeight: 600,
                 }}
@@ -136,20 +149,19 @@ export function Hero() {
               </motion.h1>
             </div>
 
-            {/* Bottom-right: price-equivalent + Buy-style pill */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.55 }}
-              className="flex items-center gap-3 sm:gap-4"
+              className="flex flex-col items-center md:flex-row md:items-center gap-3 md:gap-4"
             >
-              <p className="text-white/70 text-[13px] sm:text-[14px] font-medium leading-tight">
-                Free proposal<br className="hidden sm:block" />
-                <span className="text-white/45">24h reply · weekdays</span>
+              <p className="text-white/70 text-[13px] sm:text-[14px] font-medium leading-tight text-center md:text-left">
+                Free proposal{" "}
+                <span className="text-white/45">· 24h reply</span>
               </p>
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-[14px] px-5 py-2 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-semibold text-[15px] px-7 py-3 transition-colors"
               >
                 Start
               </a>
@@ -160,3 +172,4 @@ export function Hero() {
     </section>
   );
 }
+
