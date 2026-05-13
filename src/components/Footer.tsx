@@ -1,5 +1,22 @@
 import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
-import { business, navLinks, services } from "../content";
+import { Link } from "react-router-dom";
+import { business } from "../content";
+
+// Footer sitemap — services link to their routed subpages, company links go
+// to the existing in-page anchors or the new /about route.
+const footerServices = [
+  { label: "SEO", to: "/services/seo" },
+  { label: "Google Ads", to: "/services/google-ads" },
+  { label: "Social Media", to: "/services/social-media" },
+  { label: "Websites", to: "/services/websites" },
+];
+
+const footerCompany = [
+  { label: "About", to: "/about" },
+  { label: "Client cases", to: "/#cases" },
+  { label: "Numbers", to: "/#metrics" },
+  { label: "Contact", to: "/#contact" },
+];
 
 function IGIcon({ size = 16 }: { size?: number }) {
   return (
@@ -49,23 +66,23 @@ export function Footer() {
             </p>
           </div>
 
-          <a
-            href="#contact"
+          <Link
+            to="/#contact"
             className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-ink hover:text-ink-soft transition-colors"
           >
             Start a project <ArrowUpRight size={14} />
-          </a>
+          </Link>
         </div>
 
         {/* Sitemap grid */}
         <div className="grid gap-10 sm:gap-12 sm:grid-cols-2 lg:grid-cols-4 pt-12 sm:pt-14 text-center sm:text-left">
           <Column heading="Services">
             <ul className="space-y-2.5">
-              {services.map((s) => (
-                <li key={s.key}>
-                  <a href="#services" className={linkCls}>
-                    {s.title}
-                  </a>
+              {footerServices.map((s) => (
+                <li key={s.to}>
+                  <Link to={s.to} className={linkCls}>
+                    {s.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -73,11 +90,11 @@ export function Footer() {
 
           <Column heading="Company">
             <ul className="space-y-2.5">
-              {navLinks.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className={linkCls}>
+              {footerCompany.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className={linkCls}>
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
